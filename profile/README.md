@@ -6,7 +6,7 @@
   <h1>quietbox</h1>
 
   <p>
-    <strong>Open-source tool for bypassing DPI-based site blocking without a VPN.</strong><br />
+    <strong>Open-source tool for bypassing DPI-based site blocking.</strong><br />
     Written in Rust with native apps for Linux, Windows, Android, and iOS.
   </p>
 
