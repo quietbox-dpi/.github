@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://quietbox-dpi.github.io/">
-    <img src="https://quietbox-dpi.github.io/icon-192.png" alt="quietbox" width="96" height="96" />
+    <img src="./quietbox.png" alt="quietbox" width="128" height="128" />
   </a>
 
   <h1>quietbox</h1>
@@ -48,19 +48,10 @@ quietbox runs locally on your device. Setup benchmarks encrypted DNS servers (Do
 
 All platform apps share the same Rust engine (`quietbox-core`) and configuration schema (`quietbox-common`):
 
-```mermaid
-flowchart LR
-    core["quietbox-core<br/>(engine, dns, blockcheck)"]
-    common["quietbox-common<br/>(config, probes)"]
-
-    core --> desktop["quietbox-desktop<br/>Linux & Windows"]
-    common --> desktop
-
-    core --> android["quietbox-android<br/>VpnService + smoltcp"]
-    common --> android
-
-    core --> ios["quietbox-ios<br/>Local Proxy / Tunnel"]
-    common --> ios
+```text
+quietbox-core (engine, dns, blockcheck)  ──┬──► quietbox-desktop (Linux & Windows)
+                                           ├──► quietbox-android (VpnService + smoltcp)
+quietbox-common (config, probes)         ──┴──► quietbox-ios     (Local Proxy / Tunnel)
 ```
 
 - **Linux**: `quietboxd` intercepts outgoing packets via NFQUEUE with nftables/iptables rules and manages system init services (systemd, OpenRC, runit, s6, dinit).
